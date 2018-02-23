@@ -32,5 +32,78 @@ row.name #=> "LEANDRO"
 row.alive #=> true
 ```
 
+### Built in formatters:
+
+- **Boolean**
+
+  ```ruby
+  class SuperheroesParser < Parxer::XlsParser
+    column(:alive, name: "Alive", format: :boolean)
+  end
+  ```
+
+  If you have a cell with `X` value, you will get `Y` result:
+
+  * X: `true` - Y: `true`
+  * X: `"true"` - Y: `true`
+  * X: `"1"` - Y: `true`
+  * X. `"t"` - Y: `true`
+  * X: `false` - Y: `false`
+  * X: `"false"` - Y: `false`
+  * X: `"0"` - Y: `false`
+  * X. `"f"` - Y: `false`
+  
+- **Chilean RUT**
+
+  ```ruby
+  class SuperheroesParser < Parxer::XlsParser
+    column(:rut, name: "RUT", format: :rut)
+
+    # OR
+
+    column(:rut, name: "RUT") do
+      format_with(:rut, options)
+    end
+  end
+  ```
+
+  If you have a cell with `X` value, you will get `Y` result:
+
+  * X: `"30972198"` - Y: `"3.097.219-8"`
+  * X: `"3097219-8"` - Y: `"30972198"` with ' `clean: true` option
+  * X: `"3.097.219-8"` - Y: `"30972198"` with ' `clean: true` option
+
+- **String**
+
+  ```ruby
+  class SuperheroesParser < Parxer::XlsParser
+    column(:amount, name: "Amount", format: :string)
+  end
+  ```
+
+  If you have a cell with `X` value, you will get `Y` result:
+
+  * X: `1234` - Y: `"1234"`
+  * X: `"1234"` - Y: `"1234"`
 
 
+- **Number**
+
+  ```ruby
+  class SuperheroesParser < Parxer::XlsParser
+    column(:age, name: "Age", format: :number)
+
+    # OR
+
+    column(:age, name: "Age") do
+      format_with(:number, options)
+    end
+  end
+  ```
+
+  If you have a cell with `X` value, you will get `Y` result:
+
+  * X: `"1"` - Y: `1`
+  * X: `"1.567"` - Y: `1.567`
+  * X: `"1.567"` - Y: `1` with `integer: true` option
+  * X: `"1.567"` - Y: `1.6` with `round: 1` option

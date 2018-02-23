@@ -2,9 +2,9 @@ To start working with this gem you need to define the parser rules using de DSL.
 
 With the DSL you can define:
 
-* Columns
-* Validators
-* Formatters
-* Callbacks
+* [[Columns]]
+* [[Validators]]
+* [[Formatters]]
+* [[Hooks]]
 
 You can a DSL example in the [[Quick Start]] section.

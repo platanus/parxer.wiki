@@ -167,3 +167,30 @@ The built in file validators are:
   - `allow_negative`: set to false if you want to work with positive values only. If you have for example: `validate(:number, allow_negative: false)`
   - `gt`, `gteq`, `lt` and `lteq`: the same as with the dates.
 
+### 3 - Row Validators
+
+These validators will run after Column Validators if all the cells in the row are valid.
+
+```ruby
+class SuperheroesParser < Parxer::XlsParser
+  column(:name, name: "Name")
+    validate(:presence)
+  end
+
+  column(:real_name, name: "Real Name") do
+    validate(:presence)
+  end
+
+  validate_row(:odd_chars, options) do
+    (row.name + row.real_name).delete(" ").size.odd?
+  end
+end
+```
+
+According to the previous example, the custom `odd_chars` row validator will run after running presence column validators defined for name and real_name columns. Inside the `validate_row`'s block you need to define a conditional.
+
+> You can access row attributes using the `row` method if you need.
+
+*Options:*
+
+- `if_valid`: by default row validators will run if all the cells in the row are valid. But, you can set the `if_valid` option execute the validator if one or more cells are valid. For example: `validate_row(:odd_chars, if_valid: [:name, :real_name])`. So, on this case, the validator will run if "Name" and "Real Name" are valid.

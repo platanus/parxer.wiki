@@ -194,3 +194,51 @@ According to the previous example, the custom `odd_chars` row validator will run
 *Options:*
 
 - `if_valid`: by default row validators will run if all the cells in the row are valid. But, you can set the `if_valid` option execute the validator if one or more cells are valid. For example: `validate_row(:odd_chars, if_valid: [:name, :real_name])`. So, on this case, the validator will run if "Name" and "Real Name" are valid.
+
+### Custom validators
+
+You can define 2 kind of custom validators:
+
+- **Inline Validators**:
+
+This kind of validators take a name (:odd_string) and a block. The block needs to hold a conditional. For example:
+
+```ruby
+class SuperheroesParser < Parxer::XlsParser
+  column(:name, name: "Name")
+    validate(:odd_string) do
+      value.to_s.odd?
+    end
+  end
+end
+```
+
+- **Reusable Validators**:
+
+If you want to reuse a validator, you can create one like this:
+
+```ruby
+module Parxer
+  module Validator
+    class OddString < Base
+      def validate
+        value.to_s.odd?
+      end
+    end
+  end
+end
+```
+
+And then you can use it like this:
+
+```ruby
+class SuperheroesParser < Parxer::XlsParser
+  column(:name, name: "Name")
+    validate(:odd_string)
+  end
+
+  column(:publisher, name: "Publisher") do
+    validate(:odd_string)
+  end
+end
+```

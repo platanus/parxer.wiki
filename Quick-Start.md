@@ -72,18 +72,3 @@ As you can see...
 2. Errors in the rows are accessible through the `errors` attribute.
 3. `idx` attribute is the row number.
 4. the custom `full_name` attribute was added as a part of the response.
-
-Some useful methods you can use are:
-
-**In parser context:**
-
-- `parser.valid_file?`
-- `parser.file_error`
-- `parser.run`
-
-**In row (`row = result.next`) context:**
-
-- `row.errors?`
-- `row.errors`
-- `row.attribute_error?(:some_attribute_name)`
-

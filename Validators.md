@@ -199,48 +199,48 @@ According to the previous example, the custom `odd_chars` row validator will run
 
 You can define 2 kind of custom validators:
 
-- **Inline Validators**:
+  - **Inline Validators**:
 
-This kind of validators take a name (:odd_string) and a block. The block needs to hold a conditional. For example:
+    This kind of validators take a name (:odd_string) and a block. The block needs to hold a conditional. For example:
 
-```ruby
-class SuperheroesParser < Parxer::XlsParser
-  column(:name, name: "Name")
-    validate(:odd_string) do
-      value.to_s.odd?
-    end
-  end
-end
-```
-
-- **Reusable Validators**:
-
-If you want to reuse a validator, you can create one like this:
-
-```ruby
-module Parxer
-  module Validator
-    class OddString < Base
-      def validate
-        value.to_s.odd?
+    ```ruby
+    class SuperheroesParser < Parxer::XlsParser
+      column(:name, name: "Name")
+        validate(:odd_string) do
+          value.to_s.odd?
+        end
       end
     end
-  end
-end
-```
+    ```
 
-And then you can use it like this:
+  - **Reusable Validators**:
 
-```ruby
-class SuperheroesParser < Parxer::XlsParser
-  column(:name, name: "Name")
-    validate(:odd_string)
-  end
+    If you want to reuse a validator, you can create one like this:
 
-  column(:publisher, name: "Publisher") do
-    validate(:odd_string)
-  end
-end
-```
+    ```ruby
+    module Parxer
+      module Validator
+        class OddString < Base
+          def validate
+            value.to_s.odd?
+          end
+        end
+      end
+    end
+    ```
+
+    And then you can use it like this:
+
+    ```ruby
+    class SuperheroesParser < Parxer::XlsParser
+      column(:name, name: "Name")
+        validate(:odd_string)
+      end
+
+      column(:publisher, name: "Publisher") do
+        validate(:odd_string)
+      end
+    end
+    ```
 
 > You can use Custom validators with row and file validators too

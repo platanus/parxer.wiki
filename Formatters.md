@@ -91,11 +91,11 @@ row.alive #=> true
 
   ```ruby
   class SuperheroesParser < Parxer::XlsParser
-    column(:age, name: "Age", format: :number)
+    column(:amount, name: "Amount", format: :number)
 
     # OR
 
-    column(:age, name: "Age") do
+    column(:amount, name: "Amount") do
       format_with(:number, options)
     end
   end

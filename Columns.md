@@ -15,8 +15,3 @@ row = result.next
 
 row.superhero #=> "Wolverine" 
 ```
-
-In `column` context you can define:
-
-* [[Validators]]
-* Formatters

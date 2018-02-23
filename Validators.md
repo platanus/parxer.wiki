@@ -1,13 +1,7 @@
 You can define 3 kind of validators:
 
 ### 1 - File Validators
-This validators will run against your xls/csv file. For example:
-
-```ruby
-class SuperheroesParser < Parxer::XlsParser
-  validate_file(:rows_count, max: 50)
-end
-```
+These validators will run against your xls/csv file.
 
 The built in file validators are:
 
@@ -60,4 +54,116 @@ The built in file validators are:
 
   You will need to upload a xls file with "Name" as first column, "Super Power" as second and "Publisher" as third or you will get an error.
 
-> Validators marked with * are included by default in `XlsParser` and `CsvParser` parsers. 
+> Validators marked with * are included by default in `XlsParser` and `CsvParser` parsers.
+
+### 2 - Column Validators
+These validators will run against each cell of your xls/csv file and need to be defined in `column` context.
+
+The built in file validators are:
+
+- **Presence**
+
+  ```ruby
+  class SuperheroesParser < Parxer::XlsParser
+    column(:name, name: "Name") do
+      validate(:presence)
+    end
+  end
+  ```
+
+  Following the previous example, if you have an empty cell under the "Name" column you will get an error.
+
+- **Boolean**
+
+  ```ruby
+  class SuperheroesParser < Parxer::XlsParser
+    column(:alive, name: "Alive") do
+      validate(:boolean)
+    end
+  end
+  ```
+
+  According to the previous example, if you have a cell under the "Alive" column with a value different from any of the following: `true, "true", "t", "1", false, "false", "f", "0"` you will get an error.
+
+- **Email**
+
+  ```ruby
+  class SuperheroesParser < Parxer::XlsParser
+    column(:email, name: "E-Mail") do
+      validate(:email)
+    end
+  end
+  ```
+
+  Following the previous example, if you have an invalid email under the "E-mail" column you will get an error.
+ 
+- **URL**
+
+  ```ruby
+  class SuperheroesParser < Parxer::XlsParser
+    column(:site_url, name: "Site URL") do
+      validate(:url)
+    end
+  end
+  ```
+
+  Following the previous example, if you have an invalid URL under the "Site URL" column you will get an error.
+
+- **Chilean RUT**
+
+  ```ruby
+  class SuperheroesParser < Parxer::XlsParser
+    column(:rut, name: "RUT") do
+      validate(:rut)
+    end
+  end
+  ```
+
+  Following the previous example, if you have an invalid [RUT](https://es.wikipedia.org/wiki/Rol_%C3%9Anico_Tributario) under the "RUT" column you will get an error.
+
+- **Inclusion**
+
+  ```ruby
+  class SuperheroesParser < Parxer::XlsParser
+    column(:publisher, name: "Publisher") do
+      validate(:inclusion, in: ["Marvel", "DC"])
+    end
+  end
+  ```
+
+  According to the previous example, if you have a cell under the "Publisher" column with a value different from any of the following: `"Marvel", "DC"` you will get an error.
+
+- **Datetime**
+
+  ```ruby
+  class SuperheroesParser < Parxer::XlsParser
+    column(:created_at, name: "Created At") do
+      validate(:datetime, options)
+    end
+  end
+  ```
+
+  *Options:*
+
+  - `format`: to ensure specific date/time format. If you have for example: `validate(:datetime, format: "%Y%M")`, you will need to provide "Created At" values like this: `"201812"`.
+  - `gt`: to ensure date/times greater than the given value. For example: `validate(:datetime, gt: DateTime.current)`
+  - `gteq`: to ensure date/times greater than or equal to the given value.
+  - `lt`: to ensure date/times lower than the given value.
+  - `lteq`: to ensure date/times lower than or equal to the given value.
+
+- **Number**
+
+  ```ruby
+  class SuperheroesParser < Parxer::XlsParser
+    column(:age, name: "Age") do
+      validate(:number, options)
+    end
+  end
+  ```
+
+  *Options:*
+
+  - `only_integer`: to ensure Integer values. If you have for example: `validate(:number, only_integer: true)`
+  - `allow_negative`: set to false if you want to work with positive values only. If you have for example: `validate(:number, allow_negative: false)`
+  - `gt`, `gteq`, `lt` and `lteq`: the same as with the dates.
+

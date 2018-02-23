@@ -107,3 +107,55 @@ row.alive #=> true
   * X: `"1.567"` - Y: `1.567`
   * X: `"1.567"` - Y: `1` with `integer: true` option
   * X: `"1.567"` - Y: `1.6` with `round: 1` option
+
+### Custom formatters
+
+You can define 2 kind of custom formatters:
+
+  - **Inline Formatters**:
+
+    This kind of formatters take a block with formatting logic. For example:
+
+    ```ruby
+    class SuperheroesParser < Parxer::XlsParser
+      column(:name, name: "Name")
+        format_with do
+          value.to_s.upcase
+        end
+      end
+    end
+    ```
+
+  - **Reusable Formatters**:
+
+    If you want to reuse a formatter, you can create one like this:
+
+    ```ruby
+    module Parxer
+      module Formatter
+        class StringMagic < Base
+          def format_value
+            value.to_s.send(magic_type)
+          end
+
+          private
+
+          def magic_type
+            config[:magic_type] || :upcase
+          end
+        end
+      end
+    end
+    ```
+
+    And then you can use it like this:
+
+    ```ruby
+    class SuperheroesParser < Parxer::XlsParser
+      column(:name, name: "Name", format: :string_magic)
+
+      column(:publisher, name: "Publisher") do
+        format_with(:string_magic, type: :downcase)
+      end
+    end
+    ```

@@ -242,3 +242,5 @@ class SuperheroesParser < Parxer::XlsParser
   end
 end
 ```
+
+> You can use Custom validators with row and file validators too

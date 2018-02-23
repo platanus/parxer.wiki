@@ -7,3 +7,6 @@ Parxer is another ruby gem to parse `xls`, `xlsx` and `csv` files. But with the 
 * [[DSL]]
   * [[Columns]]
   * [[Validators]]
+  * [[Formatters]]
+  * [[Hooks]]
+* [[Parser]]

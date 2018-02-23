@@ -18,5 +18,5 @@ row.superhero #=> "Wolverine"
 
 In `column` context you can define:
 
-* Validators
+* [[Validators]]
 * Formatters

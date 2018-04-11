@@ -7,4 +7,4 @@ With the DSL you can define:
 * [[Formatters]]
 * [[Hooks]]
 
-You can a DSL example in the [[Quick Start]] section.
+You can see a DSL example in the [[Quick Start]] section.
